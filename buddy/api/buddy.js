@@ -1,0 +1,29 @@
+// Proxy Vercel vers l'API Claude. La clé reste côté serveur (variable ANTHROPIC_API_KEY).
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) return res.status(500).json({ error: 'ANTHROPIC_API_KEY manquante' });
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+  const prompt = String((body && body.prompt) || '').slice(0, 8000);
+  const image = body && typeof body.image === 'string' ? body.image : null;
+  if (!prompt) return res.status(400).json({ error: 'prompt vide' });
+  if (image && image.length > 3_000_000) return res.status(413).json({ error: 'image trop lourde' });
+  const content = [];
+  if (image) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } });
+  content.push({ type: 'text', text: prompt });
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: process.env.BUDDY_MODEL || 'claude-haiku-5-5', max_tokens: 700, messages: [{ role: 'user', content }] })
+    });
+    if (r.status === 429) return res.status(429).json({ error: 'rate_limited' });
+    const j = await r.json();
+    if (!r.ok) return res.status(502).json({ error: (j && j.error && j.error.message) || 'erreur API' });
+    const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    return res.status(200).json({ text });
+  } catch (e) {
+    return res.status(502).json({ error: 'API injoignable' });
+  }
+}
