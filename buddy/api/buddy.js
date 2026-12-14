@@ -12,16 +12,23 @@ export default async function handler(req, res) {
   const content = [];
   if (image) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } });
   content.push({ type: 'text', text: prompt });
-  try {
+  const ask = async (model) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: process.env.BUDDY_MODEL || 'claude-haiku-5-5', max_tokens: 700, messages: [{ role: 'user', content }] })
+      body: JSON.stringify({ model, max_tokens: 3000, messages: [{ role: 'user', content }] })
     });
+    const j = await r.json().catch(() => ({}));
+    const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+    return { r, j, text };
+  };
+  try {
+    const main = process.env.BUDDY_MODEL || 'claude-haiku-5-5';
+    let { r, j, text } = await ask(main);
     if (r.status === 429) return res.status(429).json({ error: 'rate_limited' });
-    const j = await r.json();
-    if (!r.ok) return res.status(502).json({ error: (j && j.error && j.error.message) || 'erreur API' });
-    const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    if (!r.ok) return res.status(502).json({ error: (j && j.error && j.error.message) || 'erreur API ' + r.status });
+    if (!text) ({ r, j, text } = await ask(process.env.BUDDY_FALLBACK_MODEL || 'claude-sonnet-5-5'));
+    if (!text) return res.status(502).json({ error: 'réponse vide (' + ((j && j.stop_reason) || '?') + ')' });
     return res.status(200).json({ text });
   } catch (e) {
     return res.status(502).json({ error: 'API injoignable' });
