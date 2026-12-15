@@ -938,8 +938,8 @@ function calendarSVG(){const ex=(S.exams||[]).filter(e=>examDays(e)>=0).sort((a,
 function decoLayer(){const d=S.deco||[];const X=isXmas();let o='';
  if(X)o+=snowBox(17,4.5,51,32.5,26,'48% 48% 0 0 / 30% 30% 0 0')+snowBox(85,11,15,26,8,'60% 0 0 0 / 40% 0 0 0');
  if(X||d.includes('guirlande'))o+=garland(X);
- o+=`<button class="hot cal" data-act="cal" aria-label="Calendrier : mes exams" style="left:72.6%;top:17%;width:9.6%;height:6.2%;padding:0">${calendarSVG()}</button>`;
- if(d.includes('cadre'))o+=`<div class="deco" style="left:74.4%;top:25.6%;width:7%">${DSVG.cadre}</div>`;
+ o+=`<button class="hot cal" data-act="cal" aria-label="Calendrier : mes exams" style="left:72%;top:24.4%;width:10.4%;height:6.6%;padding:0">${calendarSVG()}</button>`;
+ if(d.includes('cadre'))o+=`<div class="deco" style="left:74.4%;top:15.8%;width:7%">${DSVG.cadre}</div>`;
  if(d.includes('plante'))o+=`<div class="deco" style="left:16.4%;top:33.1%;width:6.4%">${DSVG.plante}</div>`;
  if(d.includes('chat'))o+=`<div class="deco catd" style="left:74.6%;top:33.8%;width:12.6%">${DSVG.chat}</div>`;
  if(d.includes('trophee'))o+=`<div class="deco" style="left:23.2%;top:34%;width:5.6%">${DSVG.trophee}</div>`;
