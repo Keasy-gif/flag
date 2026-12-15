@@ -582,6 +582,8 @@ menu:()=>`${top(backBtn('home','x','Fermer'))}<div style="display:flex;align-ite
 };
 let trayOpen=false,musicOpen=false,lastGain=0,editId=null,phase='end',lastErr='',awayAsk=0;
 let lastView='';
+function fitStage(){const R=document.documentElement,app=document.getElementById('app');const st=app&&app.querySelector('.stage');if(!st||!['home','focus'].includes(view)){R.style.removeProperty('--sh');return}R.style.setProperty('--sh','0px');app.scrollTop=0;const over=app.scrollHeight-app.clientHeight;if(over>0)R.style.setProperty('--sh',-(over+6)+'px')}
+addEventListener('resize',()=>{clearTimeout(window.__fsT);window.__fsT=setTimeout(fitStage,120)});
 function render(){if(S.readEnd&&S.readEnd<=Date.now()){slFinish(true)}
   theme();
   const app=document.getElementById('app');const changed=view!==lastView;const prevV=lastView;lastView=view;
@@ -604,6 +606,7 @@ function render(){if(S.readEnd&&S.readEnd<=Date.now()){slFinish(true)}
   const pf=document.getElementById('pf');if(pf){pf.onsubmit=e=>{e.preventDefault();const t=document.getElementById('pt').value.trim();if(t)startPomo(t.slice(0,40))}}
   document.documentElement.classList.toggle('groove',!!(window.vibePlaying&&vibePlaying()));
   const wf=document.getElementById('wf');if(wf){const m=document.getElementById('msg');setTimeout(()=>m.focus(),300);wf.onsubmit=e=>{e.preventDefault();const t=m.value;talk(t)}}
+  fitStage();
 }
 function act(a,el){
   if(a==='wake'){S.step='name';view='name';save();render();setTimeout(()=>speak('Oh. Salut. Moi c’est Buddy. Et toi ?'),300);return}
@@ -769,7 +772,7 @@ function buTags(going,n){const h=new Date().getHours();const k=Math.min(BUSEATS.
 const buCount=()=>{const h=new Date().getHours(),d=new Date().getDate();const base=h<7?2:h<9?6:h<12?14:h<14?9:h<19?17:h<23?11:4;return base+((d*7+h*3+(S.buSubj||0)*5)%6)};
 
 
-let pendingReact='';function typeIt(el,t){clearInterval(window.__tyI);let i=0;el.textContent='';el.classList.add('typing');window.__tyI=setInterval(()=>{i=Math.min(t.length,i+2);el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(window.__tyI);el.classList.remove('typing')}},22)}
+let pendingReact='';function typeIt(el,t){clearInterval(window.__tyI);let i=0;el.textContent=t;el.style.minHeight=el.offsetHeight+'px';el.textContent='';el.classList.add('typing');window.__tyI=setInterval(()=>{i=Math.min(t.length,i+2);el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(window.__tyI);el.classList.remove('typing')}},22)}
 let __ac=null;function sfx(k){if(S.sfx===false)return;try{__ac=__ac||new (window.AudioContext||window.webkitAudioContext)();const a=__ac;if(a.state!=='running')a.resume();const t0=a.currentTime+.02;const notes=k==='lvl'?[659.3,784,987.8,1318.5]:k==='ok'?[659.3,987.8]:[880];notes.forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),o2=a.createOscillator(),g2=a.createGain();const t=t0+i*(k==='lvl'?.11:.13);o.type='sine';o.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+(k==='lvl'?.9:.7));g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.035,t+.01);g2.gain.exponentialRampToValueAtTime(.0005,t+.35);o.connect(g).connect(a.destination);o2.connect(g2).connect(a.destination);o.start(t);o2.start(t);o.stop(t+1);o2.stop(t+.5)})}catch(e){}}
 addEventListener('pointerdown',()=>{try{__ac=__ac||new (window.AudioContext||window.webkitAudioContext)();if(__ac.state!=='running')__ac.resume()}catch(e){}},{once:true,capture:true});
 function countUp(el,to){const t0=performance.now(),d=900;const f=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent='+'+Math.round(to*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -811,8 +814,8 @@ function calendarSVG(){const ex=(S.exams||[]).filter(e=>examDays(e)>=0).sort((a,
 function decoLayer(){const d=S.deco||[];const X=isXmas();let o='';
  if(X)o+=snowBox(17,4.5,51,32.5,26,'48% 48% 0 0 / 30% 30% 0 0')+snowBox(85,11,15,26,8,'60% 0 0 0 / 40% 0 0 0');
  if(X||d.includes('guirlande'))o+=garland(X);
- o+=`<button class="hot cal" data-act="cal" aria-label="Calendrier : mes exams" style="left:72.6%;top:5.6%;width:9.6%;height:13%;padding:0">${calendarSVG()}</button>`;
- if(d.includes('cadre'))o+=`<div class="deco" style="left:73.6%;top:20.5%;width:8%">${DSVG.cadre}</div>`;
+ o+=`<button class="hot cal" data-act="cal" aria-label="Calendrier : mes exams" style="left:72.6%;top:17%;width:9.6%;height:6.2%;padding:0">${calendarSVG()}</button>`;
+ if(d.includes('cadre'))o+=`<div class="deco" style="left:74.4%;top:25.6%;width:7%">${DSVG.cadre}</div>`;
  if(d.includes('plante'))o+=`<div class="deco" style="left:16.4%;top:33.1%;width:6.4%">${DSVG.plante}</div>`;
  if(d.includes('chat'))o+=`<div class="deco catd" style="left:74.6%;top:33.8%;width:12.6%">${DSVG.chat}</div>`;
  if(d.includes('trophee'))o+=`<div class="deco" style="left:23.2%;top:34%;width:5.6%">${DSVG.trophee}</div>`;
