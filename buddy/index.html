@@ -901,15 +901,16 @@ function slTags(rd){const M=(i)=>MATES[(new Date().getHours()+i+3)%MATES.length]
 function goSalon(){const g=document.querySelector('.sl-door');if(g)g.classList.add('open');const fx=document.createElement('div');fx.className='doorfx';fx.style.setProperty('--dx','92%');fx.style.setProperty('--dy','45%');fx.style.background='radial-gradient(circle at 92% 45%,#FFF3DA 0%,#FFC27A 35%,#A8562A 75%,#3A1A0C 100%)';document.body.appendChild(fx);try{if(window.vibeAmb&&vibeAmb('feu'))slAmbK='feu'}catch(e){}setTimeout(()=>{view='salon';render()},480);setTimeout(()=>fx.classList.add('out'),600);setTimeout(()=>fx.remove(),1200)}
 function slFinish(done){const m=Math.max(1,Math.round(((S.readEnd||Date.now())-(S.readStart||Date.now()))/60000));const min=done?(S.readMin||20):Math.min(m,S.readMin||20);if(min>=1){S.log=S.log||[];S.log.push({d:today(),t:Date.now(),min,title:'Lecture',k:'read'});S.xp=(S.xp||0)+Math.round(min/2)}S.readEnd=0;S.readStart=0;S.readDone=Date.now();save()}
 
-/* ===== Nouvel An ===== */
+/* ===== Nouvel An (prêt, désactivé : NY_ON=true pour l'allumer) ===== */
+const NY_ON=false;
 const nyY=()=>{const d=new Date();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()};
-function isNYEve(){const d=new Date();return d.getMonth()===11&&d.getDate()===31&&d.getHours()>=18}
-function isNYDay(){const d=new Date();return d.getMonth()===0&&d.getDate()<=7}
-function yearOpen(){const d=new Date();return (d.getMonth()===11&&d.getDate()>=26)||(d.getMonth()===0&&d.getDate()<=15)}
-function fwOn(){const d=new Date(),m=d.getMonth(),D=d.getDate(),h=d.getHours();return isNight()&&(isNYEve()||(m===0&&D===1)||(m===0&&D===2&&h<6))}
-function fwFinale(){const d=new Date();return (d.getMonth()===11&&d.getDate()===31&&d.getHours()===23&&d.getMinutes()>=59)||(d.getMonth()===0&&d.getDate()===1&&d.getHours()===0&&d.getMinutes()<15)}
-function nyParty(){const d=new Date();return isNYEve()||(d.getMonth()===0&&d.getDate()===1&&d.getHours()<3)}
-function nyLine(){const d=new Date();if(isNYEve())return d.getHours()===23&&d.getMinutes()>=50?'Plus que quelques minutes.\nRegarde par la fenêtre.':'Dernier soir de '+d.getFullYear()+'.\nOn le finit en beauté.';if(d.getMonth()===0&&d.getDate()===1)return 'Bonne année '+d.getFullYear()+' !\nOn la fait en grand ?';return ''}
+function isNYEve(){if(!NY_ON)return false;const d=new Date();return d.getMonth()===11&&d.getDate()===31&&d.getHours()>=18}
+function isNYDay(){if(!NY_ON)return false;const d=new Date();return d.getMonth()===0&&d.getDate()<=7}
+function yearOpen(){if(!NY_ON)return false;const d=new Date();return (d.getMonth()===11&&d.getDate()>=26)||(d.getMonth()===0&&d.getDate()<=15)}
+function fwOn(){if(!NY_ON)return false;const d=new Date(),m=d.getMonth(),D=d.getDate(),h=d.getHours();return isNight()&&(isNYEve()||(m===0&&D===1)||(m===0&&D===2&&h<6))}
+function fwFinale(){if(!NY_ON)return false;const d=new Date();return (d.getMonth()===11&&d.getDate()===31&&d.getHours()===23&&d.getMinutes()>=59)||(d.getMonth()===0&&d.getDate()===1&&d.getHours()===0&&d.getMinutes()<15)}
+function nyParty(){if(!NY_ON)return false;const d=new Date();return isNYEve()||(d.getMonth()===0&&d.getDate()===1&&d.getHours()<3)}
+function nyLine(){if(!NY_ON)return '';const d=new Date();if(isNYEve())return d.getHours()===23&&d.getMinutes()>=50?'Plus que quelques minutes.\nRegarde par la fenêtre.':'Dernier soir de '+d.getFullYear()+'.\nOn le finit en beauté.';if(d.getMonth()===0&&d.getDate()===1)return 'Bonne année '+d.getFullYear()+' !\nOn la fait en grand ?';return ''}
 function nyPill(){const d=new Date();if(isNYEve()){const mid=new Date(d.getFullYear()+1,0,1).getTime();const m=Math.max(0,Math.ceil((mid-d.getTime())/60000));return `<button data-go="annee" class="lbl nyp" style="position:relative;z-index:2;align-self:center;padding:6px 14px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:13px;margin-top:4px">🎆 Minuit dans <span id="nyc">${m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'}</span> · ton ${d.getFullYear()} ›</button>`}
  if(isNYDay())return `<button data-go="annee" class="lbl nyp" style="position:relative;z-index:2;align-self:center;padding:6px 14px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:13px;margin-top:4px">🎆 Bonne année · ton bilan ${nyY()} ›</button>`;return ''}
 let fwRAF=0;
@@ -924,7 +925,7 @@ function fireworks(){cancelAnimationFrame(fwRAF);const cv=document.getElementByI
   for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=cv.height*.00008;p.vx*=.972;p.vy*=.972;p.l-=p.d;if(p.l<=0){P.splice(i,1);continue}g.globalAlpha=Math.min(1,p.l*1.3);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,(p.l>.7?1.7:1.2)*dpr,0,7);g.fill()}
   g.globalAlpha=1};
  fwRAF=requestAnimationFrame(step)}
-function nyGift(){const d=new Date();if(!(d.getMonth()===0&&d.getDate()<=7)||S.nyGift===d.getFullYear()||S.step!=='done')return;S.nyGift=d.getFullYear();S.worn='fete';save();
+function nyGift(){if(!NY_ON)return;const d=new Date();if(!(d.getMonth()===0&&d.getDate()<=7)||S.nyGift===d.getFullYear()||S.step!=='done')return;S.nyGift=d.getFullYear();S.worn='fete';save();
  setTimeout(()=>{if(view==='home')render();const t=document.createElement('button');t.className='lvup';t.dataset.go='annee';t.innerHTML=`<div class="bud" style="width:64px">${bud(64,'happy','fete')}</div><div style="text-align:left"><div style="font-size:12px;opacity:.75;letter-spacing:.06em">BONNE ANNÉE ${d.getFullYear()} 🎆</div><div style="font-size:21px;font-weight:500">Chapeau de fête offert</div><div style="font-size:13px;opacity:.85">Touche pour voir ton ${d.getFullYear()-1}</div></div>`;document.body.appendChild(t);confetti(110);sfx('lvl');setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),600)},6500)},500)}
 function yearStats(Y){const t0=new Date(Y,0,1).getTime(),t1=new Date(Y+1,0,1).getTime();const L=(S.log||[]).filter(x=>x.t>=t0&&x.t<t1);
  const all=L.reduce((a,x)=>a+x.min,0);const days=[...new Set(L.map(x=>{const d=new Date(x.t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}))].sort((a,b)=>a-b);
