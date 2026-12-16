@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Buddy</title>
 <meta name="theme-color" content="#2A1710">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -752,6 +752,7 @@ function render(){if(S.nap&&view!=='sieste'){if(S.nap.end<=Date.now()){napEnd(tr
   const dtx=document.getElementById('dtx');if(dtx)dtx.oninput=()=>{deckDraft=dtx.value};
   if(view==='home')nyGift();
   fitStage();
+  if(window.__updPending&&view==='home'){window.__updPending=0;setTimeout(()=>location.reload(),300)}
   {const c=curBlock();const ex=view==='exam'&&c&&c.start&&c.min*60-Math.floor((Date.now()-c.start)/1000)>0;if(ex)amStart();else amStop()}
   {const c=curBlock();const on=(view==='sos'&&sos&&sos.step==='run'&&S.bd!==false)||(view==='focus'||view==='clock')&&c&&c.start&&kind(c)!=='rest'&&kind(c)!=='sport'&&c.min*60-Math.floor((Date.now()-c.start)/1000)>0&&S.bd!==false;if(on)bdStart();else bdStop()}
   if(view==='matin'&&S.ritCurt!==today()){S.ritCurt=today();save()}
@@ -1348,6 +1349,11 @@ function exScene(me){if(!EX)return `<div class="bus"><img src="/bg/bu.jpg" alt="
  const seat=(k,ac,sk,own)=>{const d=EX.s[k],f=d.f[N];return `<div class="bseat sl-read" style="left:${d.l}%;top:${d.t}%;width:${d.w}%">${bud(100,'focus',ac,sk,false,true)}</div><img src="/bg/ex_${N}_${k}.png" alt="" style="position:absolute;left:${f[0]}%;top:${f[1]}%;width:${f[2]}%">`};
  const keys=Object.keys(EX.s);const mine=EX.me;let o='',tg='';keys.forEach((k,i)=>{if(k===mine&&!me)return;const isMe=me&&k===mine;const m=M(i);o+=isMe?seat(k,accNow(),undefined):seat(k,m[2],m[3]);if(EX.s[k].tag)tg+=`<div class="butag ${isMe?'me':''}" style="left:${EX.s[k].tx}%;top:${EX.s[k].ty}%;--sc:${EX.s[k].sc||1}">${isMe?`${S.flag?`<span class="butag-f">${S.flag}</span>`:''}<span>Toi</span><span class="butag-s">en épreuve</span>`:`<span class="butag-f">${m[1]}</span><span>${esc(m[0])}</span>`}</div>`});
  return `<div class="bus ex"><img src="/bg/ex_${N}.jpg" alt="" class="bus-bg">${o}${tg}</div>`}
+
+/* ===== Mise à jour automatique ===== */
+const BUILD='20261216122127';let updT=0;
+async function checkUpdate(){if(Date.now()-updT<60000)return;updT=Date.now();try{const t=await (await fetch('/?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__'){const busy=S.nap||view==='exam'||view==='focus'||view==='sieste'||view==='sos'||view==='clock'||(S.readEnd&&S.readEnd>Date.now())||(S.trEnd&&S.trEnd>Date.now());if(!busy)location.reload();else window.__updPending=1}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,4000);
 function hotspots(c){const first=!S.hints;const n=isNight();const L=[['lamp','lamp',2,35.6,22,9.6,n?'Allumer le jour':'Mode nuit',8,38],['mug','cafe',16.5,45.4,12.5,7.6,'Pause café',23,51.6],['laptop',c&&c.start?'focusgo':'pomogo',69,39.6,31,13.2,c&&c.start?'Mon focus':'Lancer un focus',90,50.6]];
  const on=!!(window.vibePlaying&&vibePlaying());const deco=decoLayer();const radio=`<button class="radio3d ${on?'on':''}" data-act="music" aria-label="Radio : musique et ambiances" style="left:.6%;top:45.6%;width:15.5%">${RADIO_SVG}<span class="rnotes"><i>♪</i><i>♫</i><i>♪</i></span></button>`;
  const qd=(S.decks||[]).reduce((a,d)=>a+(d.cards.length?dueN(d):0),0);const cards=`<button class="cards3d" data-act="quiz" aria-label="Interro : mes fiches${qd?', '+qd+' à revoir':''}" style="left:72.4%;top:50.2%;width:10.6%">${CARDS_SVG}${qd?`<b>${qd}</b>`:''}</button>`;
