@@ -358,6 +358,15 @@ textarea{width:100%;border:0;background:transparent;resize:none;font-size:19px;f
 .av-steam{position:absolute;left:84.5%;top:58.5%;width:6%;height:6%;pointer-events:none}.av-steam i{position:absolute;bottom:0;left:30%;width:40%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,245,230,.35),transparent);filter:blur(3px);animation:avst 4.5s ease-in infinite;opacity:0}.av-steam i:nth-child(2){animation-delay:1.5s;left:10%}.av-steam i:nth-child(3){animation-delay:3s;left:45%}@keyframes avst{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-120%) scale(1.3);opacity:0}}
 .av-card{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px!important;background:rgba(28,14,8,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:26px;box-shadow:inset 0 0 0 1px rgba(255,236,214,.14)}.av-card .inp{width:100%;height:46px;border-radius:14px;padding:0 14px;border:1px solid;font-size:16px}
 .av-fly{padding:12px!important;gap:10px!important}.av-fly .chip{height:38px!important}.av-route b{font-weight:500}.av-fly .av-route{font-size:12px;gap:8px}
+.av-bub{position:absolute;left:41%;top:50.5%;min-width:34px;height:34px;padding:0 9px;display:flex;align-items:center;justify-content:center;border-radius:18px 18px 18px 4px;background:rgba(255,248,238,.88);color:#2A1710;font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transform:translateY(6px) scale(.6);transform-origin:0 100%;pointer-events:none}.av-bub.on{animation:avbub 4.6s cubic-bezier(.2,1.2,.4,1) both}@keyframes avbub{0%{opacity:0;transform:translateY(6px) scale(.6)}10%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px) scale(.9)}}
+.av-st .bud .b-t,.av-st .bud .b-look{transition:transform .9s cubic-bezier(.3,.8,.3,1)!important}
+.av-st .bud.av-win .b-look{transform:translate(20px,-8px)!important}.av-st .bud.av-win .b-t{transform:rotate(11deg) translateX(6px)!important}
+.av-st .bud.av-write .b-look{transform:translate(2px,14px)!important}.av-st .bud.av-write .b-t{transform:rotate(-3deg) translateY(10px)!important}.av-st .bud.av-write{animation:typ .45s ease-in-out infinite}
+.av-st .bud.av-cafe .b-look{transform:translate(18px,10px)!important}.av-st .bud.av-cafe .b-t{transform:rotate(15deg) translateX(14px)!important}
+.av-st .bud.av-think .b-look{transform:translate(-14px,-14px)!important}.av-st .bud.av-think .b-t{transform:rotate(-11deg)!important}
+.av-st .bud.av-doze .b-look{transform:translateY(8px) scaleY(.1)!important;transform-box:fill-box;transform-origin:50% 50%}.av-st .bud.av-doze .b-t{transform:rotate(-14deg) translateY(10px)!important}
+.av-st .bud.av-wake .b-t{transform:translateY(-18px)!important}.av-st .bud.av-pat .b-t{transform:rotate(-4deg) translateY(-6px)!important}
+.av-shake .av-box{animation:avsh .14s linear 8}@keyframes avsh{0%,100%{transform:translateX(-50%)}25%{transform:translate(calc(-50% + 2px),1px)}75%{transform:translate(calc(-50% - 2px),-1px)}}
 .av-durs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.av-durs .chip{height:auto!important;padding:8px 4px!important;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;font-size:14px}.av-durs .chip small{font-size:11px;opacity:.65;letter-spacing:.08em}.av-durs .chip.on{background:#FBEBD8;color:#2A1710}
 .av-route{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;letter-spacing:.12em;color:#FBEBD8}.av-line{flex:1;position:relative;height:2px;background:repeating-linear-gradient(90deg,rgba(255,236,214,.5) 0 6px,transparent 6px 11px)}.av-line i{position:absolute;top:50%;transform:translate(-50%,-52%);font-style:normal;font-size:18px;transition:left 1s linear}
 .av-st.nt .bud svg{filter:brightness(.68) sepia(.25) drop-shadow(0 10px 14px rgba(0,0,0,.5))!important}
@@ -1290,7 +1299,7 @@ function act(a,el){
   if(a==='avagain'){avLand=null;render();return}
   if(a==='avhome'){avLand=null;view='home';render();return}
   if(a==='avsnd'){S.avSnd=S.avSnd===false;save();if(S.avSnd===false)avHumOff();else avHumOn();render();return}
-  if(a==='avpat'){const b=document.querySelector('.av-st .bud');if(b){b.classList.add('hop');setTimeout(()=>b.classList.remove('hop'),1100)}sfx('ok');return}
+  if(a==='avpat'){avAI=0;avAct(['pat',['🥰','😄','✈️'],['🥰','🌙']]);const b=document.querySelector('.av-st .bud');if(b){b.classList.add('hop');setTimeout(()=>b.classList.remove('hop'),1100)}sfx('ok');return}
   if(a==='sos'){sos=null;view='sos';render();setTimeout(()=>{const x=document.getElementById('sost');if(x)x.focus()},350);return}
   if(a.startsWith('sosi-')){const x=document.getElementById('sost');if(x)x.value=sosIdeas()[+a.slice(5)]||'';sfx('tap');return}
   if(a==='sosgo'){const x=document.getElementById('sost');const t=(x&&x.value.trim())||'Démarrer';sos={step:'ask',task:t.slice(0,60)};sfx('ok');sosRun(5);speak('Cinq minutes. Juste ça.');return}
@@ -1934,10 +1943,22 @@ const AVD=[[25,'LHR','Londres'],[50,'GVA','Genève'],[90,'FCO','Rome'],[120,'RAK
 const AVS={day:{back:'/bg/jet_day.webp',front:'/bg/jet_day_front.webp',cl:'/bg/jet_day_clouds.webp'},night:{back:'/bg/jet_night.webp',front:'/bg/jet_night_front.webp',cl:'/bg/jet_night_clouds.webp'}};
 let av={min:50,task:''},avLand=null,avHum=null,avShown=0;
 function avPill(){if(S.step!=='done')return '';return `<button data-act="avion" class="lbl" style="position:relative;z-index:2;padding:6px 14px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:13px;margin-top:4px">✈️ Mode Avion ›</button>`}
+
+const AVA=[['win',['☁️','🌅','✨'],['🌙','⭐','🌌']],['write',['✍️','📐','∑'],['✍️','📐','∫']],['cafe',['☕'],['☕']],['think',['💭','🤔'],['💭']],['doze',['💤'],['💤']],['win',['🛩️'],['🌃']]];
+let avAI=0,avLast='';
+function avAct(force){if(view!=='avion')return;avAI=0;const b=document.querySelector('.av-st .bud'),bb=document.getElementById('avb');if(!b||!bb)return;const n=isNight();
+ let pool=AVA.filter(a=>a[0]!==avLast);if(!S.fly)pool=pool.filter(a=>a[0]!=='write');if(!n)pool=pool.filter(a=>a[0]!=='doze'||Math.random()<.4);
+ let a=force||pool[Math.floor(Math.random()*pool.length)];
+ if(!force&&S.fly&&Math.random()<.08)a=['turb',['😳'],['😳']];
+ avLast=a[0];const em=(n?a[2]:a[1]);
+ b.className='bud av-'+a[0];bb.textContent=em[Math.floor(Math.random()*em.length)];bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on');
+ if(a[0]==='turb'){const st=document.querySelector('.av-st');if(st){st.classList.add('av-shake');setTimeout(()=>st.classList.remove('av-shake'),1400)}b.classList.add('hop');try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}}
+ if(a[0]==='doze')setTimeout(()=>{if(b.classList.contains('av-doze')){b.className='bud av-wake';bb.textContent='❗';bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on')}},4200)}
+setInterval(()=>{if(view==='avion'&&document.visibilityState==='visible'&&++avAI%8===0)avAct()},1000);
 function avLeft(){return S.fly?Math.max(0,Math.ceil((S.fly.end-Date.now())/1000)):0}
 function avView(){const n=isNight(),A=AVS[n?'night':'day'],f=S.fly,W='min(100vw,480px)',R=2.1667;
  const mood=f?'focus':avLand?'happy':n?'rest':'idle';
- const stage=`<div class="stage av-st${n?' nt':''}" style="height:min(calc(${W}*${R}),100dvh)"><div style="position:absolute;left:0;bottom:0;width:100%;aspect-ratio:1/${R}"><img src="${A.back}" alt="" class="stg"><div class="av-cl" style="-webkit-mask-image:url(/bg/jet_win_mask.png);mask-image:url(/bg/jet_win_mask.png)"><i style="background-image:url(${A.cl})"></i></div><div class="av-steam"><i></i><i></i><i></i></div><button class="bud" data-act="avpat" aria-label="Buddy" style="position:absolute;left:12%;top:53.2%;width:38%">${bud(260,mood,accNow(),undefined,false,true)}</button><img src="${A.front}" alt="" class="stg" style="pointer-events:none;top:66.63%;height:auto"></div></div>`;
+ const stage=`<div class="stage av-st${n?' nt':''}" style="height:100dvh"><div class="av-box" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100%,calc(100dvh / ${R}));aspect-ratio:1/${R}"><img src="${A.back}" alt="" class="stg"><div class="av-cl" style="-webkit-mask-image:url(/bg/jet_win_mask.png);mask-image:url(/bg/jet_win_mask.png)"><i style="background-image:url(${A.cl})"></i></div><div class="av-steam"><i></i><i></i><i></i></div><button class="bud" data-act="avpat" aria-label="Buddy" style="position:absolute;left:12%;top:53.2%;width:38%">${bud(260,mood,accNow(),undefined,false,true)}</button><div class="av-bub" id="avb"></div><img src="${A.front}" alt="" class="stg" style="pointer-events:none;top:66.63%;height:auto"></div></div>`;
  let ui;
  if(f){const left=avLeft(),p=1-left/(f.min*60);
   ui=`<div class="card av-card av-fly"><div style="display:flex;align-items:center;gap:14px;width:100%"><div class="timer" id="avt" style="font-size:40px;line-height:1;flex:none">${fmtLeft(left)}</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div class="av-route"><b>CDG</b><span class="av-line"><i id="avp" style="left:${(p*100).toFixed(1)}%">✈︎</i></span><b>${f.code}</b></div><div class="lbl" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.task?esc(f.task)+' · ':''}vol pour ${esc(f.dest)}</div></div></div><div style="display:flex;gap:8px;width:100%"><button class="chip" data-act="avsnd" style="flex:none">${S.avSnd===false?'🔇':'🔊'}</button><button class="chip" data-act="avstop" style="flex:1">Atterrir maintenant</button></div></div>`}
@@ -2412,7 +2433,7 @@ function exScene(me){if(jpOn('ex'))return jpBus('ex',{me,meTag:'en épreuve',cls
  return `<div class="bus ex"><img src="/bg/ex_${N}.webp" alt="" class="bus-bg">${o}${tg}</div>`}
 
 /* ===== Mise à jour automatique ===== */
-const BUILD='20261220014621';let updT=0;
+const BUILD='20261220015229';let updT=0;
 async function checkUpdate(){if(Date.now()-updT<60000)return;updT=Date.now();try{const t=await (await fetch('/?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__'){try{const c=await caches.open('buddy-v6');await c.put('/',new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}))}catch(e){}const busy=S.nap||view==='exam'||view==='focus'||view==='sieste'||view==='sos'||view==='clock'||(S.readEnd&&S.readEnd>Date.now())||(S.trEnd&&S.trEnd>Date.now());if(!busy)location.reload();else window.__updPending=1}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 
