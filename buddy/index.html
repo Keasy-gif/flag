@@ -835,7 +835,7 @@ paris:{name:'Paris',get bg(){return isNight()?'#3f1b19':'#69382a'},dark:true,get
 japon:{name:'Japon',get bg(){return isNight()?'#141112':'#221611'},dark:true,get img(){return isNight()?'/bg/jp_night_blur.webp':'/bg/jp_day_blur.webp'},get thumb(){return `url(/bg/jp_${isNight()?'night':'day'}_thumb.webp) center/cover`},get stage(){return isNight()?JPN:JPD}},
 newyork:{name:'New York',get bg(){return isNight()?'#170b06':'#2a140b'},dark:true,get img(){return isNight()?'/bg/ny_night_blur.webp':'/bg/ny_day_blur.webp'},get thumb(){return `url(/bg/ny_${isNight()?'night':'day'}_thumb.webp) center/cover`},get stage(){return isNight()?NYN:NYD}}};
 const JPD={back:'/bg/jp_day.webp',front:'/bg/jp_day_front.webp',ftop:49.587,ratio:2.1718,anchor:'top',maxh:'100dvh',mid:.545,end:'#221611',l:23.08,t:29.12,w:56},JPN={back:'/bg/jp_night.webp',front:'/bg/jp_night_front.webp',ftop:49.587,ratio:2.1718,anchor:'top',maxh:'100dvh',mid:.545,end:'#141112',l:23.08,t:29.12,w:56};
-const NYD={back:'/bg/ny_day.webp',front:'/bg/ny_day_front.webp',ftop:67.732,ratio:2.1667,anchor:'top',maxh:'100dvh',mid:.545,end:'#2a140b',l:25,t:51.6,w:50,yo:13},NYN={back:'/bg/ny_night.webp',front:'/bg/ny_night_front.webp',ftop:67.732,ratio:2.1667,anchor:'top',maxh:'100dvh',mid:.545,end:'#170b06',l:25,t:51.6,w:50,yo:13};
+const NYD={back:'/bg/ny_day.webp',front:'/bg/ny_day_front.webp',ftop:67.732,ratio:2.1667,anchor:'top',maxh:'100dvh',mid:.545,end:'#2a140b',l:25,t:51.6,w:50,yo:20},NYN={back:'/bg/ny_night.webp',front:'/bg/ny_night_front.webp',ftop:67.732,ratio:2.1667,anchor:'top',maxh:'100dvh',mid:.545,end:'#170b06',l:25,t:51.6,w:50,yo:20};
 const PN={back:'/bg/paris_night.webp',front:'/bg/paris_night_front.webp',ftop:48.839,ratio:2.1718,anchor:'top',maxh:'100dvh',mid:.535,end:'#3f1b19',l:18.85,t:26.3,w:62.17},PD={back:'/bg/paris_day.webp',front:'/bg/paris_day_front.webp',ftop:48.839,ratio:2.1718,anchor:'top',maxh:'100dvh',mid:.535,end:'#69382a',l:18.85,t:26.3,w:62.17};
 if(S.scene&&!SCENES[S.scene])S.scene='paris';
 let sceneShown='';
@@ -1730,7 +1730,7 @@ const ACTS=[
   <g transform="translate(50 112) scale(.9)"><g class="act-crane2"><g class="wl"><path d="M500 990L372 900l92 66z" fill="#F4A7B9"/><path d="M500 990L372 900l72 76z" fill="#E88AA1"/></g><g class="wr"><path d="M500 990L630 896l-92 70z" fill="#F7BCCB"/><path d="M500 990L630 896l-70 80z" fill="#EC9AAF"/></g>
    <path d="M500 990l-40-18 40-46 40 46z" fill="#F4A7B9"/><path d="M500 990l-40-18 40 6z" fill="#D9748E"/><path d="M540 972l46-62-8 14 6 2-30 52z" fill="#F4A7B9"/><path d="M586 910l14-6-10 12z" fill="#D9748E"/><path d="M460 972l-44-50 30 38z" fill="#EC9AAF"/>
    ${actHand(452,1012,25)}${actHand(548,1012,-25)}</g></g>`]];
-function actScene(A){const sk=SKINS[S.skin]||SKINS.neige,P=sk[1];return `<svg class="act-scene act-${A[0]}" viewBox="0 0 1000 2172" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="ahd" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${P[0]}"/><stop offset=".6" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[3]}"/></radialGradient></defs>${S.scene==='newyork'?`<g transform="translate(98.4 661.4) scale(.8043)">${A[3]()}</g>`:A[3]()}</svg>`}
+function actScene(A){const sk=SKINS[S.skin]||SKINS.neige,P=sk[1];return `<svg class="act-scene act-${A[0]}" viewBox="0 0 1000 2172" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="ahd" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${P[0]}"/><stop offset=".6" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[3]}"/></radialGradient></defs>${S.scene==='newyork'?`<g style="transform-box:view-box;transform-origin:0 0" transform="translate(108.6 692.4) scale(.75)">${A[3]()}</g>`:A[3]()}</svg>`}
 
 function actNow(){if(S.actI!=null)return ACTS[S.actI%ACTS.length];return ACTS[Math.floor(Date.now()/72e5)%ACTS.length]}
 function actShow(c){return actOn(c)&&!c&&S.ritS!==today()&&!S.blocks.some(b=>!b.done&&!b.missed)}
@@ -2062,7 +2062,7 @@ const PET_FUR={roux:['Roux','#F2A65E','#FFD8A8','#C47233','#B5602A'],noir:['Noir
 const PET_EYE={ambre:['Ambre','#E2A22C'],vert:['Vert','#5FA857'],bleu:['Bleu','#4C8DD6'],noisette:['Noisette','#8A5A2B']};
 const PET_BASE=[['coussin','Coussin'],['panier','Panier'],['livres','Livres'],['aucun','Rien']];
 const PET_ACC=[['collier','Collier à clochette',40],['noeud','Nœud',60],['foulard','Foulard',70],['bonnet','Petit bonnet',90],['omamori','Omamori',120]];
-const PET_POS={paris:{l:71.5,t:49.2,w:23},japon:{l:70,t:50.8,w:23},newyork:{l:73,t:69.4,w:19}};
+const PET_POS={paris:{l:71.5,t:49.2,w:23},japon:{l:70,t:50.8,w:23},newyork:{l:77.5,t:69.6,w:18.5}};
 let closetTab='buddy';
 function petS(){if(!S.pet)S.pet={k:'chat',fur:'roux',eye:'ambre',name:'Mochi',base:'coussin',acc:null};return S.pet}
 function petBest(){const b=Math.max(S.petBest||0,S.streak||0);if(b!==(S.petBest||0))S.petBest=b;return b}
@@ -2340,7 +2340,7 @@ function exScene(me){if(jpOn('ex'))return jpBus('ex',{me,meTag:'en épreuve',cls
  return `<div class="bus ex"><img src="/bg/ex_${N}.webp" alt="" class="bus-bg">${o}${tg}</div>`}
 
 /* ===== Mise à jour automatique ===== */
-const BUILD='20261219083457';let updT=0;
+const BUILD='20261219092714';let updT=0;
 async function checkUpdate(){if(Date.now()-updT<60000)return;updT=Date.now();try{const t=await (await fetch('/?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__'){try{const c=await caches.open('buddy-v6');await c.put('/',new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}))}catch(e){}const busy=S.nap||view==='exam'||view==='focus'||view==='sieste'||view==='sos'||view==='clock'||(S.readEnd&&S.readEnd>Date.now())||(S.trEnd&&S.trEnd>Date.now());if(!busy)location.reload();else window.__updPending=1}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 
