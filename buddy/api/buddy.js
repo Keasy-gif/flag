@@ -24,6 +24,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({ model, max_tokens: 4000, messages: [{ role: 'user', content }] })
     });
     const j = await r.json().catch(() => ({}));
+    if (j.usage) console.log('usage', model, image ? 'photo' : 'texte', j.usage.input_tokens, j.usage.output_tokens); // pour suivre le vrai coût, sans rien garder du message
     const text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
     return { r, j, text };
   };
