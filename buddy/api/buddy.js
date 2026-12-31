@@ -1,6 +1,8 @@
 // Proxy Vercel vers l'API Claude. La clé reste côté serveur (variable ANTHROPIC_API_KEY).
+import { autorise } from './_abo.js';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (!autorise(req)) return res.status(402).json({ error: 'plus' });
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return res.status(500).json({ error: 'ANTHROPIC_API_KEY manquante' });
   let body = req.body;

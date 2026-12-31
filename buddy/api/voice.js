@@ -1,6 +1,8 @@
 // Voix réaliste via ElevenLabs. Variables : ELEVENLABS_API_KEY (obligatoire), ELEVENLABS_VOICE_ID (optionnelle).
+import { autorise } from './_abo.js';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (!autorise(req)) return res.status(402).json({ error: 'plus' });
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) return res.status(501).json({ error: 'voix réaliste non configurée' });
   let body = req.body;
