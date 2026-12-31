@@ -1,5 +1,6 @@
 // Proxy Vercel vers l'API Claude. La clé reste côté serveur (variable ANTHROPIC_API_KEY).
 import { autorise } from './_abo.js';
+import { compter } from './_limite.js';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   if (!autorise(req)) return res.status(402).json({ error: 'plus' });
@@ -11,6 +12,8 @@ export default async function handler(req, res) {
   const image = body && typeof body.image === 'string' ? body.image : null;
   if (!prompt) return res.status(400).json({ error: 'prompt vide' });
   if (image && image.length > 3_000_000) return res.status(413).json({ error: 'image trop lourde' });
+  const appel = compter(req, res, 'ia');
+  if (!appel) return;
   const content = [];
   if (image) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } });
   content.push({ type: 'text', text: prompt });
@@ -27,12 +30,14 @@ export default async function handler(req, res) {
   try {
     const main = process.env.BUDDY_MODEL || 'claude-haiku-5-5';
     let { r, j, text } = await ask(main);
+    if (!r.ok) appel.rendre();
     if (r.status === 429) return res.status(429).json({ error: 'rate_limited' });
     if (!r.ok) return res.status(502).json({ error: (j && j.error && j.error.message) || 'erreur API ' + r.status });
     if (!text) ({ r, j, text } = await ask(process.env.BUDDY_FALLBACK_MODEL || 'claude-sonnet-5-5'));
     if (!text) return res.status(502).json({ error: 'réponse vide (' + ((j && j.stop_reason) || '?') + ')' });
     return res.status(200).json({ text });
   } catch (e) {
+    appel.rendre();
     return res.status(502).json({ error: 'API injoignable' });
   }
 }

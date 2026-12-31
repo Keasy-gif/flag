@@ -30,8 +30,9 @@ export function lire(j) {
   try { return JSON.parse(Buffer.from(t, 'base64url').toString()); } catch { return null; }
 }
 // Les fonctions qui coûtent (IA, voix) : réservées à Buddy+ dès que les vrais paiements sont allumés
-export function autorise(req) {
-  if (mode() !== 'live') return true;
+export function abonne(req) {
+  if (mode() === 'off') return false;
   const p = lire(req.headers['x-buddy-plus']);
   return !!(p && p.c && p.x > Date.now() / 1000);
 }
+export const autorise = (req) => mode() !== 'live' || abonne(req);
