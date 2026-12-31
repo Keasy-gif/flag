@@ -4,7 +4,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 const ASSET=/^\/(bg|snd)\/|\.(webp|png|jpe?g|svg|mp3|m4a|ogg|woff2?)$/i;
 function fresh(req){return fetch(req).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(req,cp))}return r})}
 self.addEventListener('fetch',e=>{const req=e.request,u=new URL(req.url);
-  if(req.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/')||req.headers.has('range')||u.searchParams.has('u'))return;
+  if(req.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/')||u.pathname.startsWith('/_vercel/')||req.headers.has('range')||u.searchParams.has('u'))return;
   if(ASSET.test(u.pathname)){
     // images & sons : depuis le téléphone, réseau seulement la première fois
     e.respondWith(caches.open(IMG).then(c=>c.match(req).then(hit=>hit||fetch(req).then(r=>{if(r&&r.ok)c.put(req,r.clone());return r}))));return}
