@@ -2,11 +2,13 @@
 //   STRIPE_SECRET_KEY                                      clé secrète Stripe (sk_test_… pour essayer, sk_live_… pour encaisser)
 //   BUDDY_EDITEUR, BUDDY_ADRESSE, BUDDY_SIREN,             mentions légales : sans elles, les vrais paiements restent éteints
 //   BUDDY_MAIL, BUDDY_MEDIATEUR
+//   BUDDY_PRIX_MOIS, BUDDY_PRIX_AN                         prix en centimes (499 et 2999 si rien n'est mis). Ceux qui sont déjà abonnés gardent leur prix
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-export const OFFRE = { essai: 3, mois: 499, an: 2999, renoncer: 14 };
-
 const env = (k) => String(process.env[k] || '').trim();
+export const nombre = (k, d) => { const v = parseInt(env(k), 10); return Number.isFinite(v) && v >= 0 ? v : d; };
+const prix = (k, d) => { const v = nombre(k, d); return v >= 100 && v <= 20000 ? v : d; };
+export const OFFRE = { essai: 3, mois: prix('BUDDY_PRIX_MOIS', 499), an: prix('BUDDY_PRIX_AN', 2999), renoncer: 14 };
 export const cle = () => env('STRIPE_SECRET_KEY');
 export function legal() {
   const l = { editeur: env('BUDDY_EDITEUR'), adresse: env('BUDDY_ADRESSE'), siren: env('BUDDY_SIREN'), mail: env('BUDDY_MAIL'), mediateur: env('BUDDY_MEDIATEUR') };
@@ -30,8 +32,10 @@ export function lire(j) {
   try { return JSON.parse(Buffer.from(t, 'base64url').toString()); } catch { return null; }
 }
 // Les fonctions qui coûtent (IA, voix) : réservées à Buddy+ dès que les vrais paiements sont allumés
-export function autorise(req) {
-  if (mode() !== 'live') return true;
+// l'abonné qui appelle, ou rien
+export function client(req) {
+  if (mode() === 'off') return '';
   const p = lire(req.headers['x-buddy-plus']);
-  return !!(p && p.c && p.x > Date.now() / 1000);
+  return p && p.c && p.x > Date.now() / 1000 ? p.c : '';
 }
+export const autorise = (req) => mode() !== 'live' || !!client(req);
