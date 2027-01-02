@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://flag-buddy.vercel.app/apercu.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Buddy, un petit robot blanc avec un casque et un nœud papillon, assis à son bureau devant la tour Eiffel">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png">
-<link rel="icon" href="/favicon-32-v3.png" sizes="32x32"><link rel="icon" href="/icon-192-v3.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon-v4.png">
+<link rel="icon" href="/favicon-32-v4.png" sizes="32x32"><link rel="icon" href="/icon-192-v4.png" sizes="192x192">
 <meta name="claude:search" content="Buddy est une appli de coaching de travail : un petit robot gris perle animé qui planifie ta journée en blocs, te parle, vérifie chaque bloc par une preuve photo et te fait gagner de l'XP pour lui débloquer des accessoires. Interface très sobre, fond clair ou nuit, un personnage au centre. Proche d'une appli d'accountability ou d'un Tamagotchi de productivité.">
 <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1061,7 +1061,7 @@ html.eco #app.vin>*{animation-delay:0s!important;animation-duration:.3s!importan
 </head>
 <body>
 <div id="scene" aria-hidden="true"></div>
-<div id="splash" style="position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 38%,#7A4A2E 0%,#4A2A1A 55%,#2A1710 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s,visibility .5s"><img src="/icon-512-v3.png" alt="" style="width:150px;height:150px;border-radius:36px;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:splashIn .9s cubic-bezier(.2,1.4,.4,1) both"><div style="font:500 30px Outfit,system-ui,sans-serif;color:#F3E2CB;letter-spacing:-.01em;animation:splashIn .9s .15s cubic-bezier(.2,1.4,.4,1) both">buddy</div></div><style>@keyframes splashIn{from{opacity:0;transform:translateY(18px) scale(.8)}to{opacity:1;transform:none}}#splash.off{opacity:0;visibility:hidden}</style><script>setTimeout(()=>{const s=document.getElementById('splash');if(s)s.classList.add('off')},standaloneSplash());function standaloneSplash(){return (matchMedia('(display-mode: standalone)').matches||navigator.standalone)?1300:500}</script>
+<div id="splash" style="position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 38%,#7A4A2E 0%,#4A2A1A 55%,#2A1710 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s,visibility .5s"><img src="/logo-v4.jpg" alt="" style="width:150px;height:150px;border-radius:36px;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:splashIn .9s cubic-bezier(.2,1.4,.4,1) both"><div style="font:500 30px Outfit,system-ui,sans-serif;color:#F3E2CB;letter-spacing:-.01em;animation:splashIn .9s .15s cubic-bezier(.2,1.4,.4,1) both">buddy</div></div><style>@keyframes splashIn{from{opacity:0;transform:translateY(18px) scale(.8)}to{opacity:1;transform:none}}#splash.off{opacity:0;visibility:hidden}</style><script>setTimeout(()=>{const s=document.getElementById('splash');if(s)s.classList.add('off')},standaloneSplash());function standaloneSplash(){return (matchMedia('(display-mode: standalone)').matches||navigator.standalone)?1300:500}</script>
 <div id="app"><div class="mid"><div class="say">Buddy se réveille…</div></div></div>
 <input id="cam" type="file" accept="image/*" capture="environment" hidden>
 <script>
@@ -3286,7 +3286,7 @@ for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.
 {const vm=document.querySelector('meta[name=viewport]'),v0=vm.content;const unzoom=()=>{const v=window.visualViewport;if(!v||v.scale<1.01)return;vm.content='width=device-width, initial-scale=1, viewport-fit=cover';requestAnimationFrame(()=>requestAnimationFrame(()=>{vm.content=v0}))};
 addEventListener('pageshow',()=>setTimeout(unzoom,60));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(unzoom,60)})}
 /* ===== Mise à jour automatique ===== */
-const BUILD='20270102125714';let updT=0;
+const BUILD='20270102132500';let updT=0;
 function updBusy(){const c=curBlock();return !(view==='home'||view==='menu'||view==='settings')||mode!==''||S.nap||S.fly||(c&&c.start)||S.readEnd>Date.now()||S.trEnd>Date.now()||tourI>=0||!!(window.vibePlaying&&vibePlaying())||!!document.querySelector('.cd-wrap,.wt,.tour,.flg,.pl-sheet')||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))}
 async function checkUpdate(){if(Date.now()-updT<60000)return;updT=Date.now();try{const t=await (await fetch('/?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__'){try{const c=await caches.open('buddy-v6');await c.put('/',new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}))}catch(e){}const busy=updBusy();if(!busy)location.reload();else window.__updPending=1}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
