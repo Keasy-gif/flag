@@ -3286,9 +3286,9 @@ for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.
 {const vm=document.querySelector('meta[name=viewport]'),v0=vm.content;const unzoom=()=>{const v=window.visualViewport;if(!v||v.scale<1.01)return;vm.content='width=device-width, initial-scale=1, viewport-fit=cover';requestAnimationFrame(()=>requestAnimationFrame(()=>{vm.content=v0}))};
 addEventListener('pageshow',()=>setTimeout(unzoom,60));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(unzoom,60)})}
 /* ===== Mise à jour automatique ===== */
-const BUILD='20270102132500';let updT=0;
+const BUILD='20270102134200';let updT=0;
 function updBusy(){const c=curBlock();return !(view==='home'||view==='menu'||view==='settings')||mode!==''||S.nap||S.fly||(c&&c.start)||S.readEnd>Date.now()||S.trEnd>Date.now()||tourI>=0||!!(window.vibePlaying&&vibePlaying())||!!document.querySelector('.cd-wrap,.wt,.tour,.flg,.pl-sheet')||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))}
-async function checkUpdate(){if(Date.now()-updT<60000)return;updT=Date.now();try{const t=await (await fetch('/?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__'){try{const c=await caches.open('buddy-v6');await c.put('/',new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}))}catch(e){}const busy=updBusy();if(!busy)location.reload();else window.__updPending=1}}catch(e){}}
+async function checkUpdate(){if(Date.now()-updT<60000)return;updT=Date.now();try{const t=await (await fetch('/?u='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__'){try{const c=await caches.open('buddy-v7');await c.put('/',new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}))}catch(e){}const busy=updBusy();if(!busy)location.reload();else window.__updPending=1}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 
 /* ===== L'aura du flow (flamme violette) ===== */
